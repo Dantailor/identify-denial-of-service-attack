@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DoS Detector — index.js (Download)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #0f1724;
+      --text: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --button-bg: #111827;
+      --button-border: #334155;
+      --success: #10b981;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071029 0%, #071427 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+      border-radius: 12px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.7);
+      overflow: hidden;
+    }
+    header {
+      padding: 18px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(90deg, rgba(124,58,237,0.06), transparent);
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-family: monospace;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .controls {
+      padding: 14px 22px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.006), rgba(255,255,255,0.002));
+    }
+    button {
+      background: var(--button-bg);
+      color: var(--text);
+      border: 1px solid var(--button-border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button.primary {
+      background: linear-gradient(90deg,var(--accent),#2563eb);
+      border: none;
+      color: white;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.14);
+    }
+    button.ghost { background: transparent; border: 1px dashed rgba(255,255,255,0.04); }
+    .meta { margin-left: auto; color: var(--muted); font-size: 13px; }
+    main {
+      padding: 18px 22px 36px 22px;
+    }
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    pre {
+      margin: 0;
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 10px;
+      overflow: auto;
+      max-height: 65vh;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e6edf3;
+      white-space: pre;
+    }
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      padding: 12px 22px;
+      border-top: 1px solid rgba(255,255,255,0.02);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .status {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 4px 12px rgba(16,185,129,0.12);
+    }
+    /* small responsive */
+    @media (max-width:700px){
+      pre { font-size: 12px; }
+      header h1 { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="application" aria-label="DoS detector index.js viewer">
+    <header>
+      <div class="logo">JS</div>
+      <div>
+        <h1>DoS Detector — <span style="opacity:0.95">index.js</span></h1>
+        <p>Single-file Node.js Denial-of-Service detection demo — defensive code only.</p>
+      </div>
+      <div class="meta">Port: 8080 · WINDOW: 10s</div>
+    </header>
+
+    <div class="controls">
+      <button id="copyBtn">Copy</button>
+      <button id="downloadBtn" class="primary">Download index.js</button>
+      <div style="width:18px"></div>
+      <div class="small">After downloading: run <code style="background:#0b122032;padding:4px;border-radius:6px;">node index.js</code></div>
+      <div style="flex:1"></div>
+      <div class="small">Saved file is the raw Node server source (defensive).</div>
+    </div>
+
+    <main>
+      <div class="note">
+        This page contains the original `index.js` server code. Use the <strong>Download index.js</strong> button to save the file, then run with Node (v14+ recommended). The code is for detecting suspicious request patterns and performing in-memory blocking — tune thresholds before production.
+      </div>
+
+      <pre id="codeBlock" tabindex="0" aria-label="index.js source code"></pre>
+    </main>
+
+    <footer>
+      <div class="status"><span class="dot" aria-hidden="true"></span><span>Ready</span></div>
+      <div class="small">Generated for you — defensive detection code only.</div>
+    </footer>
+  </div>
+
+  <script>
+    // The original index.js content (escaped within a template string)
+    const jsSource = `/**
+ * index.js
+ *
+ * Single-file Denial-of-Service (DoS) detection & lightweight mitigation demo.
+ * - Run with: node index.js
+ * - Listens on port 8080 by default.
+ *
+ * Heuristics used to flag suspicious IPs:
+ *  1) High requests-per-window (RPS) for an IP
+ *  2) High concurrent open connections for an IP
+ *  3) High ratio of aborted/unfinished requests
+ *  4) Many distinct URIs requested in short time (possible scanning)
+ *  5) Large request bodies sent repeatedly
+ *
+ * Actions taken:
+ *  - Log alerts to console
+ *  - Place IP in in-memory blocklist (configurable TTL)
+ *  - Placeholder for webhook/alert integration (sendAlert)
+ *
+ * Limitations:
+ *  - In-memory only (not suitable for horizontally scaled clusters unless backed by centralized store)
+ *  - Heuristics produce false positives; tune thresholds for your environment
+ *  - Should be complemented with firewall rules, rate-limiting proxies, and network-level monitoring
+ *
+ * Security & operational recommendations:
+ *  - Use real-time logging/alerting (ELK/Prometheus/etc.)
+ *  - Push suspicious IPs to upstream firewall (iptables, cloud WAF) instead of relying solely on app memory
+ *  - Add adaptive thresholds and whitelist known NAT addresses / load balancers
+ *  - Monitor for IP spoofing and ensure correct client IP extraction (X-Forwarded-For handling when behind proxies)
+ */
+
+const http = require('http');
+const { URL } = require('url');
+
+// ---------- Configuration (tune for your environment) ----------
+const LISTEN_PORT = 8080;
+
+// Sliding window settings
+const WINDOW_MS = 10_000; // evaluate rates over this window (10s)
+const BUCKET_MS = 1_000;  // bucket granularity (1s)
+
+// Thresholds
+const MAX_REQUESTS_PER_WINDOW = 200;   // requests per WINDOW_MS per IP -> suspicious
+const MAX_CONCURRENT_CONNECTIONS = 50; // concurrent open connections per IP
+const ABORTED_RATIO_THRESHOLD = 0.4;   // ratio of aborted requests to total for IP in window
+const MAX_DISTINCT_URIS = 100;         // distinct URIs within window (scanning)
+const MAX_AVG_BODY_BYTES = 200_000;    // average request body size (bytes) threshold
+
+// Blocking behavior
+const BLOCK_TTL_MS = 5 * 60 * 1000; // 5 minutes block for flagged IPs
+
+// Cleanup interval
+const CLEANUP_INTERVAL_MS = 60_000;
+
+// -----------------------------------------------------------------
+
+// In-memory structures
+const ipStats = new Map();    // ip => { buckets: Map(bucketStart => stats), connCount, lastSeen, blockedUntil, totalAggregates... }
+const blockedIPs = new Map(); // ip => blockedUntil timestamp
+
+// helper: get client IP (basic). If you're behind a proxy, adapt to read X-Forwarded-For carefully.
+function getClientIp(req) {
+  // for demo: prefer X-Forwarded-For if present (first entry)
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim() !== '') {
+    return xff.split(',')[0].trim();
+  }
+  // fallback to socket remote address
+  return req.socket.remoteAddress || 'unknown';
+}
+
+// Create or get per-IP stats container
+function getIpEntry(ip) {
+  let entry = ipStats.get(ip);
+  if (!entry) {
+    entry = {
+      buckets: new Map(), // bucketStart -> { requests, aborted, totalBodyBytes, uris: Set() }
+      connCount: 0,
+      lastSeen: Date.now(),
+      totalRequests: 0,   // aggregated across all buckets (helpful for longer-term)
+      totalAborted: 0,
+    };
+    ipStats.set(ip, entry);
+  }
+  entry.lastSeen = Date.now();
+  return entry;
+}
+
+// record a request into the current time bucket
+function recordRequest(ip, uri, bodyBytes) {
+  const now = Date.now();
+  const bucketStart = now - (now % BUCKET_MS);
+  const entry = getIpEntry(ip);
+  let bucket = entry.buckets.get(bucketStart);
+  if (!bucket) {
+    bucket = { requests: 0, aborted: 0, totalBodyBytes: 0, uris: new Set() };
+    entry.buckets.set(bucketStart, bucket);
+  }
+  bucket.requests += 1;
+  bucket.totalBodyBytes += bodyBytes || 0;
+  if (uri) bucket.uris.add(uri);
+  entry.totalRequests += 1;
+  return { entry, bucketStart, bucket };
+}
+
+// mark an aborted request
+function recordAbort(ip, bucketStart) {
+  const entry = ipStats.get(ip);
+  if (!entry) return;
+  const bucket = entry.buckets.get(bucketStart);
+  if (bucket) {
+    bucket.aborted += 1;
+    entry.totalAborted += 1;
+  }
+}
+
+// compute sliding window aggregates
+function computeWindowStats(ip) {
+  const entry = ipStats.get(ip);
+  if (!entry) return null;
+  const now = Date.now();
+  const cutoff = now - WINDOW_MS;
+  let requests = 0, aborted = 0, totalBodyBytes = 0, urisSet = new Set();
+  for (const [bStart, bucket] of entry.buckets.entries()) {
+    if (bStart < cutoff) continue;
+    requests += bucket.requests;
+    aborted += bucket.aborted;
+    totalBodyBytes += bucket.totalBodyBytes;
+    for (const u of bucket.uris) urisSet.add(u);
+  }
+  const avgBody = requests ? (totalBodyBytes / requests) : 0;
+  const abortedRatio = requests ? (aborted / requests) : 0;
+  return { requests, aborted, abortedRatio, avgBody, distinctUris: urisSet.size, connCount: entry.connCount };
+}
+
+// block IP in memory
+function blockIp(ip, reason) {
+  const until = Date.now() + BLOCK_TTL_MS;
+  blockedIPs.set(ip, until);
+  console.warn(\`[ALERT] Blocking IP \${ip} until \${new Date(until).toISOString()} - reason: \${reason}\`);
+  // callback/place to integrate with external systems:
+  sendAlert({ ip, until, reason });
+}
+
+// send alert to external system (placeholder)
+// Replace with HTTP webhook, syslog, metrics increment, or firewall API integration.
+function sendAlert(payload) {
+  // Example: console.log + place to add fetch to webhook
+  console.log(\`[ALERT-SEND]\`, JSON.stringify(payload));
+  // e.g. use node-fetch or https.request to POST payload to your alerting system
+}
+
+// called when an IP's behavior is suspicious
+function evaluateIp(ip) {
+  if (blockedIPs.has(ip)) return; // already blocked
+  const s = computeWindowStats(ip);
+  if (!s) return;
+
+  // Heuristics
+  if (s.requests >= MAX_REQUESTS_PER_WINDOW) {
+    blockIp(ip, \`high_rps (\${s.requests} reqs per \${WINDOW_MS/1000}s)\`);
+    return;
+  }
+  if (s.connCount >= MAX_CONCURRENT_CONNECTIONS) {
+    blockIp(ip, \`many_concurrent_conn (\${s.connCount})\`);
+    return;
+  }
+  if (s.abortedRatio >= ABORTED_RATIO_THRESHOLD && s.requests > 10) {
+    blockIp(ip, \`high_aborted_ratio (\${(s.abortedRatio*100).toFixed(1)}%)\`);
+    return;
+  }
+  if (s.distinctUris >= MAX_DISTINCT_URIS) {
+    blockIp(ip, \`distinct_uris (\${s.distinctUris})\`);
+    return;
+  }
+  if (s.avgBody >= MAX_AVG_BODY_BYTES) {
+    blockIp(ip, \`large_avg_body (\${Math.round(s.avgBody)} bytes)\`);
+    return;
+  }
+}
+
+// Periodic cleanup: remove old buckets and expired blocks
+function cleanupTask() {
+  const now = Date.now();
+  // cleanup buckets older than WINDOW_MS * 3 (keep a bit more for aggregate)
+  const staleCutoff = now - (WINDOW_MS * 3);
+  for (const [ip, entry] of ipStats.entries()) {
+    for (const bStart of entry.buckets.keys()) {
+      if (bStart < staleCutoff) entry.buckets.delete(bStart);
+    }
+    // remove ip entries that are idle and have no buckets
+    if (entry.buckets.size === 0 && entry.connCount === 0 && (now - entry.lastSeen) > (WINDOW_MS * 6)) {
+      ipStats.delete(ip);
+    }
+  }
+  // prune blocked IPs whose TTL expired
+  for (const [ip, until] of blockedIPs.entries()) {
+    if (until <= now) {
+      blockedIPs.delete(ip);
+      console.log(\`[INFO] Unblocked IP \${ip} at \${new Date(now).toISOString()}\`);
+    }
+  }
+}
+
+setInterval(cleanupTask, CLEANUP_INTERVAL_MS);
+
+// ---------- HTTP server with lightweight detection ----------
+const server = http.createServer((req, res) => {
+  const ip = getClientIp(req);
+
+  // If behind trusted proxy, you must validate X-Forwarded-For and trust only specific proxies.
+  const now = Date.now();
+  if (blockedIPs.has(ip) && blockedIPs.get(ip) > now) {
+    res.writeHead(429, { 'Content-Type': 'text/plain' });
+    res.end('Too many requests (temporary block)');
+    console.warn(\`[BLOCKED] Rejected request from blocked IP \${ip} \${req.method} \${req.url}\`);
+    return;
+  }
+
+  // track connection count (use socket event to reduce race)
+  const entry = getIpEntry(ip);
+  entry.connCount += 1;
+
+  // start bucket
+  const parsedUrl = (() => {
+    try { return new URL(req.url, \`http://\${req.headers.host || 'localhost'}\`); } catch { return { pathname: req.url }; }
+  })();
+
+  const { entry: e, bucketStart } = recordRequest(ip, parsedUrl.pathname || req.url, 0);
+
+  // measure body size (if present)
+  let bodyBytes = 0;
+  let aborted = false;
+
+  req.on('data', chunk => {
+    bodyBytes += chunk.length;
+    // defensive: if body too large we can end early; but we just record size
+    if (bodyBytes > (MAX_AVG_BODY_BYTES * 10)) {
+      // optional: very large single request — flag but don't disclose server internals
+      console.warn(\`[SUSPICIOUS] Very large request body from \${ip}: \${bodyBytes} bytes\`);
+    }
+  });
+
+  // detect aborted/closed
+  req.on('close', () => {
+    // If response has not finished when req closes, consider abnormal
+    if (!res.writableEnded) {
+      aborted = true;
+      recordAbort(ip, bucketStart);
+    }
+  });
+
+  // after complete body parsed
+  req.on('end', () => {
+    // store bodyBytes into bucket (we stored 0 originally; add now)
+    const bucket = e.buckets.get(bucketStart);
+    if (bucket) bucket.totalBodyBytes += bodyBytes;
+
+    // evaluate heuristics quickly (non-blocking)
+    try { evaluateIp(ip); } catch (err) { console.error('evaluateIp error', err); }
+
+    // For demo: simple response. Replace with your real application handler.
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ ok: true, now: new Date().toISOString(), yourIp: ip }));
+  });
+
+  // When response finishes, decrement connection count
+  res.on('finish', () => {
+    const ent = ipStats.get(ip);
+    if (ent) ent.connCount = Math.max(0, ent.connCount - 1);
+  });
+
+  // Safety: if handler stalls for long, ensure connection count gets decreased on socket close
+  req.socket.on('close', () => {
+    const ent = ipStats.get(ip);
+    if (ent) ent.connCount = Math.max(0, ent.connCount - 1);
+  });
+
+});
+
+// track connection creations to approximate concurrent sockets (optional)
+server.on('connection', (socket) => {
+  // nothing here for now; connCount is tracked per request
+});
+
+// start server
+server.listen(LISTEN_PORT, () => {
+  console.log(\`DoS-detect demo server listening on port \${LISTEN_PORT}\`);
+  console.log(\`Config: WINDOW_MS=\${WINDOW_MS}, MAX_RPS=\${MAX_REQUESTS_PER_WINDOW}, MAX_CONN=\${MAX_CONCURRENT_CONNECTIONS}\`);
+});
+
+// handle graceful shutdown
+function shutdown() {
+  console.log('Shutting down...');
+  server.close(() => {
+    console.log('HTTP server closed.');
+    process.exit(0);
+  });
+  setTimeout(() => {
+    console.warn('Forcing shutdown.');
+    process.exit(1);
+  }, 5000);
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
+
+// Expose some introspection via simple console command (optional)
+if (process.stdin.isTTY) {
+  process.stdin.setEncoding('utf8');
+  console.log('Type "stats" then Enter to dump in-memory IP stats summary.');
+  process.stdin.on('data', (d) => {
+    const cmd = d.trim();
+    if (cmd === 'stats') {
+      console.log('--- IP STATS DUMP ---');
+      for (const [ip, entry] of ipStats.entries()) {
+        const s = computeWindowStats(ip) || {};
+        console.log(ip, {
+          connCount: entry.connCount,
+          lastSeen: new Date(entry.lastSeen).toISOString(),
+          windowRequests: s.requests || 0,
+          abortedRatio: s.abortedRatio != null ? s.abortedRatio.toFixed(2) : 'n/a',
+          distinctUris: s.distinctUris || 0,
+          blockedUntil: blockedIPs.get(ip) ? new Date(blockedIPs.get(ip)).toISOString() : null
+        });
+      }
+      console.log('--- end dump ---');
+    } else if (cmd === 'help') {
+      console.log('Commands: stats, help');
+    }
+  });
+}
+`;
+
+    // put code into the pre block (with basic HTML-escaping)
+    function htmlEscape(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    const codeBlock = document.getElementById('codeBlock');
+    codeBlock.innerHTML = htmlEscape(jsSource);
+
+    // Copy button
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(jsSource);
+        const prev = document.getElementById('copyBtn').textContent;
+        document.getElementById('copyBtn').textContent = 'Copied ✓';
+        setTimeout(()=> document.getElementById('copyBtn').textContent = prev, 1600);
+      } catch (e) {
+        alert('Copy failed — your browser may block clipboard access. You can select and copy manually.');
+      }
+    });
+
+    // Download button
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([jsSource], { type: 'application/javascript' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.js';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      document.getElementById('downloadBtn').textContent = 'Downloaded ✓';
+      setTimeout(()=> document.getElementById('downloadBtn').textContent = 'Download index.js', 1400);
+    });
+
+    // allow clicking the code block to select all
+    codeBlock.addEventListener('click', () => {
+      const range = document.createRange();
+      range.selectNodeContents(codeBlock);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    });
+  </script>
+</body>
+</html>
